@@ -1,0 +1,67 @@
+{
+  "title": "Fußbodenheizung-Monitor",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Fußbodenheizung überwachen",
+        "description": "Wähle die Home-Assistant-Entitäten aus, die du überwachen möchtest. Fehlende Quellen kannst du später ergänzen.",
+        "data": {
+          "thermostats": "Raumthermostate",
+          "supply_temperature": "Zulauftemperatur",
+          "mixer_setting": "Mischereinstellung",
+          "manifold_supply_temperature": "Zulauftemperatur am Verteiler"
+        },
+        "data_description": {
+          "supply_temperature": "Am Anlagenzulauf gemessene Temperatur.",
+          "mixer_setting": "Mischerstellung oder Einstellung, wie sie die ausgewählte Entität meldet.",
+          "manifold_supply_temperature": "Am Eingang des Heizkreisverteilers gemessene Temperatur."
+        }
+      },
+      "reconfigure": {
+        "title": "Überwachte Entitäten ändern",
+        "description": "Wähle die Home-Assistant-Entitäten aus, die du überwachen möchtest.",
+        "data": {
+          "thermostats": "Raumthermostate",
+          "supply_temperature": "Zulauftemperatur",
+          "mixer_setting": "Mischereinstellung",
+          "manifold_supply_temperature": "Zulauftemperatur am Verteiler"
+        },
+        "data_description": {
+          "supply_temperature": "Am Anlagenzulauf gemessene Temperatur.",
+          "mixer_setting": "Mischerstellung oder Einstellung, wie sie die ausgewählte Entität meldet.",
+          "manifold_supply_temperature": "Am Eingang des Heizkreisverteilers gemessene Temperatur."
+        }
+      },
+      "room_temperatures": {
+        "title": "Verteilertemperatur je Thermostat",
+        "description": "Wähle zu jedem Thermostat optional einen Temperatursensor am Verteiler. Thermostate am selben Verteiler können denselben Sensor verwenden."
+      }
+    },
+    "error": {
+      "no_sources": "Wähle mindestens eine Quelle aus.",
+      "invalid_source": "Wähle eine vorhandene Entität eines unterstützten Typs aus."
+    },
+    "abort": {
+      "already_configured": "Der Fußbodenheizung-Monitor ist bereits eingerichtet."
+    }
+  },
+  "device": {
+    "system": {"name": "Fußbodenheizung"},
+    "room": {"name": "Raumthermostat"}
+  },
+  "entity": {
+    "sensor": {
+      "supply_temperature": {"name": "Zulauftemperatur"},
+      "mixer_setting": {"name": "Mischereinstellung"},
+      "manifold_supply_temperature": {"name": "Zulauftemperatur am Verteiler"},
+      "room_manifold_temperature": {"name": "Verteilertemperatur"},
+      "current_temperature": {"name": "Isttemperatur"},
+      "target_temperature": {"name": "Solltemperatur"},
+      "heating_zones": {"name": "Aktiv heizende Räume"},
+      "unknown_zones": {"name": "Räume mit unbekanntem Heizstatus"}
+    },
+    "binary_sensor": {
+      "heating": {"name": "Heizaktivität"}
+    }
+  }
+}

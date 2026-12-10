@@ -1,0 +1,67 @@
+{
+  "title": "Floor Heating Monitor",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Monitor underfloor heating",
+        "description": "Choose the Home Assistant entities to monitor. You can add missing sources later.",
+        "data": {
+          "thermostats": "Room thermostats",
+          "supply_temperature": "Supply temperature",
+          "mixer_setting": "Mixer setting",
+          "manifold_supply_temperature": "Manifold supply temperature"
+        },
+        "data_description": {
+          "supply_temperature": "Temperature measured at the system supply.",
+          "mixer_setting": "Mixer position or setting, as reported by the selected entity.",
+          "manifold_supply_temperature": "Temperature measured at the manifold inlet."
+        }
+      },
+      "reconfigure": {
+        "title": "Change monitored entities",
+        "description": "Choose the Home Assistant entities to monitor.",
+        "data": {
+          "thermostats": "Room thermostats",
+          "supply_temperature": "Supply temperature",
+          "mixer_setting": "Mixer setting",
+          "manifold_supply_temperature": "Manifold supply temperature"
+        },
+        "data_description": {
+          "supply_temperature": "Temperature measured at the system supply.",
+          "mixer_setting": "Mixer position or setting, as reported by the selected entity.",
+          "manifold_supply_temperature": "Temperature measured at the manifold inlet."
+        }
+      },
+      "room_temperatures": {
+        "title": "Manifold temperature per thermostat",
+        "description": "Choose a manifold temperature sensor for each thermostat you want to monitor. Thermostats on the same manifold can share a sensor."
+      }
+    },
+    "error": {
+      "no_sources": "Select at least one source.",
+      "invalid_source": "Select an existing entity of a supported type."
+    },
+    "abort": {
+      "already_configured": "The floor heating monitor is already configured."
+    }
+  },
+  "device": {
+    "system": {"name": "Underfloor heating"},
+    "room": {"name": "Room thermostat"}
+  },
+  "entity": {
+    "sensor": {
+      "supply_temperature": {"name": "Supply temperature"},
+      "mixer_setting": {"name": "Mixer setting"},
+      "manifold_supply_temperature": {"name": "Manifold supply temperature"},
+      "room_manifold_temperature": {"name": "Manifold temperature"},
+      "current_temperature": {"name": "Current temperature"},
+      "target_temperature": {"name": "Target temperature"},
+      "heating_zones": {"name": "Rooms actively heating"},
+      "unknown_zones": {"name": "Rooms with unknown heating status"}
+    },
+    "binary_sensor": {
+      "heating": {"name": "Heating activity"}
+    }
+  }
+}
